@@ -171,9 +171,10 @@ footer strong { color: var(--trim); font-weight: 600 }
 }
 @media (max-width: 760px) {
   body { font-size: 16.5px }
-  .hero .words { padding-left: var(--edge); padding-bottom: calc(var(--bar) + 40px) }
-  .scene { height: 53%; object-position: 50% 0 }
-  .hero::before { background: linear-gradient(#070b1300 20%, #070b139c 36%, #0c1320 52.5%, #101827) }
+  .hero { --pic: clamp(300px, 53vh, 480px); --pic: clamp(300px, 53svh, 480px) }
+  .hero .words { padding: calc(var(--pic) * .62) var(--edge) calc(var(--bar) + 32px) }
+  .scene { height: var(--pic); object-position: 50% 100% }
+  .hero::before { background: linear-gradient(#070b1300 calc(var(--pic) * .4), #070b139c calc(var(--pic) * .7), #0c1320 calc(var(--pic) * .99), #101827) }
   .era { display: block } .era .when { margin: 6px 0 14px }
   .floor header { display: block } .meta { text-align: left; margin-top: 14px }
   .wide, .shot, .film { margin-inline: calc(-1 * var(--edge)) } figcaption { padding-inline: var(--edge); max-width: none } .wide figcaption { max-width: none }
