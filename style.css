@@ -1,0 +1,187 @@
+/* Skyline After Dark, devlog. Colours are the game's own palette. */
+@font-face { font-family: Cinzel; src: url(fonts/Cinzel.ttf); font-weight: 400 900; font-display: swap }
+@font-face { font-family: Aileron; src: url(fonts/Aileron-Regular.otf); font-weight: 400; font-display: swap }
+@font-face { font-family: Aileron; src: url(fonts/Aileron-SemiBold.otf); font-weight: 600; font-display: swap }
+@font-face { font-family: Typed; src: url(fonts/Typewriter.ttf); font-display: swap }
+
+:root {
+  --night: #0B111C; --pit: #04060A; --steel: #46505A; --plaster: #CFC6B6; --trim: #E9E3D8; --pale: #A9CFE3; --amber: #E8A04A;
+  --red: #B3261E; --red-ink: #8E1912; --ink: #1E1A15; --soft: #9AA4AE;
+  --panel: 236px; --bar: 0px; --edge: clamp(20px, 4.4vw, 72px);
+  --hold: cubic-bezier(.62, .04, .2, 1);
+}
+* { box-sizing: border-box }
+html { background: var(--pit); color: var(--plaster); scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
+body { margin: 0; font: 400 17px/1.6 Aileron, "Segoe UI", system-ui, sans-serif; background: linear-gradient(#101827, var(--night) 12%, #080C14 70%, var(--pit)) }
+img, video { display: block; max-width: 100%; height: auto }
+h1, h2, h3, h4, p, ul, figure { margin: 0; padding: 0 }
+ul { list-style: none }
+a { color: var(--trim); text-underline-offset: .2em; text-decoration-thickness: 1px; text-decoration-color: var(--steel) }
+a:hover { text-decoration-color: currentColor }
+:focus-visible { outline: 3px solid var(--pale); outline-offset: 3px }
+.skip { position: fixed; z-index: 30; top: 0; left: 0; padding: 12px 18px; background: var(--trim); color: var(--ink); transform: translateY(-110%) }
+.skip:focus { transform: none }
+
+/* ---------- the lift panel ---------- */
+.panel { position: fixed; z-index: 10; inset: 0 auto 0 0; width: var(--panel); padding: 18px 20px; display: flex; flex-direction: column; justify-content: center; gap: 14px;
+  background: linear-gradient(90deg, #04060acc, #04060a99 60%, #04060aee), url(img/tex-door.webp) center / 620px; border-right: 1px solid #000; box-shadow: inset -1px 0 #ffffff14, 12px 0 40px #0009 }
+.led { display: grid; grid-template-columns: 14px 1fr; grid-template-rows: auto auto; align-items: center; column-gap: 12px; padding: 12px 14px 9px; text-decoration: none; background: #0A0604; border: 1px solid #000; border-radius: 3px;
+  box-shadow: inset 0 0 18px #000, 0 1px #ffffff1c }
+.led .digits { height: 46px; color: var(--amber); font: 26px/46px Typed, monospace; overflow: hidden }
+.led svg { display: block; height: 46px; width: 100%; transform: skewX(-5deg); overflow: visible }
+.led polygon { fill: #e8a04a12 }
+.led .on { fill: var(--amber); filter: drop-shadow(0 0 2.2px #e8a04a99) }
+.led .engine { grid-column: 2; margin-top: 3px; font: 12.5px/1.3 Typed, monospace; color: #C68A44; min-height: 1.3em }
+.led.wrong .on { fill: #FF4B3A; filter: drop-shadow(0 0 3px #ff2a18) }
+.led.wrong .engine { color: #E0665A }
+.arrow { width: 0; height: 0; border: 7px solid transparent; opacity: 0; transition: opacity .2s }
+.led[data-go] .arrow { opacity: 1 }
+.led[data-go=up] .arrow { border-bottom-color: var(--amber); translate: 0 -4px }
+.led[data-go=down] .arrow { border-top-color: var(--amber); translate: 0 4px }
+.plate { padding: 14px 12px 12px; border-radius: 3px; border: 1px solid #0008; display: grid; gap: clamp(5px, 1.1vh, 12px);
+  background: radial-gradient(circle at 9px 9px, #0c0f12 2.6px, #ffffff2e 2.7px 3.4px, #0000 3.6px), radial-gradient(circle at calc(100% - 9px) 9px, #0c0f12 2.6px, #ffffff2e 2.7px 3.4px, #0000 3.6px), linear-gradient(160deg, #39424B, #262D35 55%, #1D232A);
+  box-shadow: 0 1px #ffffff26 inset, 0 10px 26px #0009 }
+.bank p { font: 13px/1 Typed, monospace; color: #B9C0C6; text-align: center; margin-bottom: clamp(4px, .9vh, 9px) }
+.bank ul { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; gap: clamp(3px, .7vh, 8px) 2px }
+.bank a { --b: clamp(38px, 6.1vh, 52px); display: grid; place-items: center; width: var(--b); height: var(--b); border-radius: 50%; font: 600 13.5px/1 Aileron, sans-serif; text-decoration: none; color: #D9D2C4;
+  background: radial-gradient(circle at 50% 35%, #20262d, #0d1116 72%); border: 2px solid #12161a; box-shadow: 0 0 0 1.5px #78828b66, 0 3px 6px #000a, inset 0 2px 3px #000; transition: color .2s, box-shadow .2s, background .2s }
+.bank a:hover { color: #fff; box-shadow: 0 0 0 1.5px #c9a06a, 0 3px 6px #000a, inset 0 2px 3px #000 }
+.bank a[aria-current] { color: #1a0f04; background: radial-gradient(circle at 50% 38%, #FFD79A, var(--amber) 70%); box-shadow: 0 0 0 1.5px #ffcf8a, 0 0 22px #e8a04a88 }
+
+main, footer { margin-left: var(--panel) }
+
+/* ---------- arrival ---------- */
+.hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; background: #1a2029 }
+.scene { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50% }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(80deg, #070b13e6 6%, #070b139c 34%, #070b1300 58%), linear-gradient(#0000 72%, #101827) }
+.hero .words { width: min(620px, 100%); padding: 0 var(--edge) clamp(48px, 10vh, 110px) calc(var(--edge) + 14px) }
+h1 { font: 500 clamp(2.9rem, 6.4vw, 6rem)/.98 Cinzel, serif; letter-spacing: .035em; text-transform: uppercase; color: var(--trim); text-shadow: 0 2px 30px #000a }
+h1 span { display: block; font-size: .62em; letter-spacing: .115em; margin-top: .22em; white-space: nowrap }
+.what { font: 1.35rem/1 Typed, monospace; color: var(--trim); margin: 22px 0 20px; padding-top: 20px; position: relative }
+.what::before { content: ""; position: absolute; top: 0; left: 0; width: 84px; height: 2px; background: var(--red) }
+.hero .words > p:nth-of-type(2) { max-width: 46ch; color: #DAD4C8 }
+.now { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; margin-top: 28px }
+.go { padding: 13px 22px 12px; background: var(--red); color: #fff; font-weight: 600; text-decoration: none; border-radius: 2px; transition: background .2s }
+.go:hover { background: #C9342A }
+.door { position: absolute; top: 0; bottom: 0; width: 50.2%; z-index: 2; pointer-events: none; background: linear-gradient(90deg, #04060a66, #04060a22 40%, #04060a55), linear-gradient(#04060a33, #04060a99), url(img/tex-door.webp) 0 0 / 760px }
+.door::before { content: ""; position: absolute; top: 24%; width: 13%; height: 27%; background: linear-gradient(160deg, #0a0e14, #19212b 60%, #0a0e14); border: 7px solid #20262c; box-shadow: 0 0 0 1px #000, inset 0 0 20px #000 }
+.left { left: 0; border-right: 5px solid #11161b; box-shadow: 2px 0 14px #000c; transform: translateX(-97.5%) }
+.right { right: 0; border-left: 5px solid #11161b; box-shadow: -2px 0 14px #000c; background-position: 0 0, 0 0, -340px 120px; transform: translateX(97.5%) }
+.left::before { right: 12% } .right::before { left: 12% }
+
+/* ---------- engines ---------- */
+.era { padding: clamp(90px, 15vh, 170px) var(--edge) 0; max-width: calc(1040px + 2 * var(--edge)); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 6px clamp(24px, 4vw, 60px); align-items: end }
+.era h2 { font: 400 clamp(1.9rem, 3.6vw, 3rem)/1.1 Cinzel, serif; color: var(--trim) }
+.era .when { grid-row: 2; font: 1rem/1.4 Typed, monospace; color: var(--soft) }
+.era p:last-child { grid-column: 2; grid-row: 1 / 3; max-width: 56ch }
+
+/* ---------- one version, one floor ---------- */
+.floor { padding: clamp(56px, 9vh, 96px) var(--edge) clamp(30px, 5vh, 60px); max-width: calc(1040px + 2 * var(--edge)); scroll-margin-top: 0 }
+.floor header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 22px }
+.num { display: block; font: 400 clamp(4.2rem, 10vw, 8.4rem)/.82 Cinzel, serif; letter-spacing: -.02em; color: var(--trim); margin-left: -.04em }
+.num.word { font-size: clamp(2.8rem, 6.6vw, 5.4rem); line-height: .95 }
+.name { display: block; font: 600 clamp(1.25rem, 2.1vw, 1.65rem)/1.25 Aileron, sans-serif; color: var(--trim); margin-top: 18px }
+.meta { flex: none; text-align: right; font: .95rem/1.55 Typed, monospace; color: var(--soft) }
+.meta span { display: block }
+.meta .tag { color: var(--amber) }
+.wide img, .shot img { width: 100%; background: #0008 }
+.wide img { aspect-ratio: 16 / 8.4; object-fit: cover }
+figure a { display: block; cursor: zoom-in }
+.wide a, .shot a, .film video { box-shadow: 0 0 0 1px #000, 0 0 0 2px #ffffff14, 0 24px 60px #0008 }
+figcaption { font: .95rem/1.45 Typed, monospace; color: var(--soft); margin-top: 12px }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 390px); gap: 0 clamp(28px, 4vw, 56px); align-items: start; margin-top: 34px }
+.wide figcaption { max-width: calc(100% - 430px) }
+.lead { font-size: 1.22rem; line-height: 1.5; color: var(--trim); max-width: 36em; text-wrap: pretty }
+.floor h3 { font: 600 1rem/1.3 Aileron, sans-serif; color: var(--pale); margin: 34px 0 14px }
+.new { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 22px 32px }
+.new h4 { font: 600 1.08rem/1.35 Aileron, sans-serif; color: var(--trim); margin-bottom: 4px }
+.new p { font-size: .98rem; line-height: 1.55 }
+.also { display: grid; gap: 7px; font-size: .98rem; line-height: 1.5 }
+.also li { padding-left: 18px; position: relative }
+.also li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 1px; background: var(--soft) }
+.repairs { margin-top: 26px; font-size: .98rem; color: var(--soft) }
+
+/* the bug sheet: typed, pinned over the photograph */
+.paper { position: relative; z-index: 1; margin-top: -132px; padding: 30px 26px 22px; color: var(--ink); font: 1rem/1.42 Typed, monospace; scroll-margin-top: 40px;
+  background: radial-gradient(120% 60% at 90% 100%, #8a76562e, #0000 60%), radial-gradient(80% 40% at 0 0, #fff3, #0000), var(--plaster); box-shadow: 0 1px #fff6 inset, 0 18px 40px #000a, 0 2px 4px #0008 }
+.paper::before { content: ""; position: absolute; top: 9px; left: 50%; width: 13px; height: 13px; margin-left: -6px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #e8786e, var(--red) 45%, #5e100b); box-shadow: 1px 5px 5px #0007 }
+.bare .paper { margin-top: 0 }
+.paper h3 { font: 1.3rem/1.2 Typed, monospace; color: var(--ink); margin: 0 }
+.tally { color: #5A5143; margin: 4px 0 14px }
+.paper li { padding: 11px 0 10px; border-top: 1px solid #1e1a1533 }
+.state { display: inline-block; margin-top: 4px; font-size: .92rem; color: #434D39 }
+.state a { color: inherit; text-decoration-color: #434d3988 }
+.open .state { color: var(--trim); background: var(--red-ink); padding: 2px 8px 1px; margin-left: -1px }
+.untested .state { color: var(--red-ink); border: 1px solid var(--red-ink); padding: 1px 7px 0; margin-left: -1px }
+.fixed p { color: #453D32 }
+
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 44px }
+.shots.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.shots.n1 { grid-template-columns: minmax(0, 620px) }
+.shot img { aspect-ratio: 16 / 9; object-fit: cover }
+.film { margin-top: 44px }
+.film video { width: 100%; aspect-ratio: 16 / 9; background: #000 }
+.film strong { font-weight: 400; color: var(--trim) }
+.film strong::after { content: "." }
+
+/* ---------- below the last floor ---------- */
+.thirteen { --x: 14%; --y: 78%; position: relative; min-height: 100vh; min-height: 100svh; margin-top: 16vh; overflow: hidden; background: #000; cursor: crosshair }
+.thirteen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(1.7) }
+.torch { position: absolute; inset: 0; background: radial-gradient(circle clamp(150px, 20vw, 300px) at var(--x) var(--y), #ffe9c014 0, #03040755 45%, #030407fa 100%) }
+.thirteen .words { position: relative; padding: clamp(60px, 14vh, 140px) var(--edge); max-width: 640px; pointer-events: none }
+.thirteen h2 { font: 400 clamp(1.7rem, 3.4vw, 2.8rem)/1.15 Cinzel, serif; color: #A79F92 }
+.thirteen p { margin-top: 14px; color: #8D877D }
+
+footer { padding: 54px var(--edge) 70px; font-size: .95rem; color: var(--soft); background: var(--pit) }
+footer p { max-width: 74ch; margin-bottom: 14px }
+footer strong { color: var(--trim); font-weight: 600 }
+
+.zoom { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; background: #020305f7; color: var(--plaster) }
+.zoom[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; justify-items: center }
+.zoom img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; cursor: zoom-out }
+.zoom p { font: 1rem/1.4 Typed, monospace; text-align: center }
+.zoom button { justify-self: end; font: 600 1rem/1 Aileron, sans-serif; padding: 12px 18px; color: var(--trim); background: #1d232a; border: 1px solid var(--steel); border-radius: 2px; cursor: pointer }
+.zoom button:hover { background: #2a323b }
+
+@media (prefers-reduced-motion: no-preference) {
+  .arrive .left { animation: slide-l 2.5s 1.05s var(--hold) both }
+  .arrive .right { animation: slide-r 2.5s 1.05s var(--hold) both }
+  @keyframes slide-l { 0% { transform: none } 14%, 22% { transform: translateX(-4.5%) } 100% { transform: translateX(-97.5%) } }
+  @keyframes slide-r { 0% { transform: none } 14%, 22% { transform: translateX(4.5%) } 100% { transform: translateX(97.5%) } }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important } }
+
+/* short desktop windows: smaller buttons, everything stays in reach */
+@media (min-width: 1000px) and (max-height: 700px) { .panel { padding-block: 10px; gap: 8px } .plate { padding-block: 10px 8px } .led .digits, .led svg { height: 34px } .bank a { --b: 36px; font-size: 12.5px } }
+@media (min-width: 1000px) and (max-height: 540px) { .panel { justify-content: flex-start; overflow-y: auto } }
+
+/* ---------- small screens: the panel becomes a bar at the bottom ---------- */
+@media (max-width: 999px) {
+  :root { --bar: calc(74px + env(safe-area-inset-bottom)) }
+  main, footer { margin-left: 0 }
+  footer { padding-bottom: calc(var(--bar) + 36px) }
+  .panel { inset: auto 0 0 0; width: auto; height: var(--bar); flex-direction: row; justify-content: flex-start; align-items: stretch; gap: 0; padding: 0 0 env(safe-area-inset-bottom); border: 0; box-shadow: inset 0 1px #ffffff1f, 0 -10px 30px #000a }
+  .led { flex: none; width: 118px; border-radius: 0; border-width: 0 1px 0 0; padding: 9px 10px 6px; column-gap: 4px; grid-template-columns: 1fr }
+  .led .digits, .led svg { height: 34px } .led .digits { font: 21px/34px Typed, monospace } .led .engine { grid-column: 1; font-size: 12px } .arrow { display: none }
+  .plate { flex: 1; min-width: 0; display: flex; gap: 20px; align-items: center; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 0 16px; border: 0; border-radius: 0; background: linear-gradient(#2F3740, #1D232A) }
+  .plate::-webkit-scrollbar { display: none }
+  .bank, .bank ul { display: flex; align-items: center; gap: 10px }
+  .bank p { margin: 0 2px 0 0 } .bank a { --b: 48px }
+  .paper { scroll-margin-top: 24px }
+}
+@media (max-width: 760px) {
+  body { font-size: 16.5px }
+  .hero .words { padding-left: var(--edge); padding-bottom: calc(var(--bar) + 40px) }
+  .scene { height: 53%; object-position: 50% 0 }
+  .hero::before { background: linear-gradient(#070b1300 20%, #070b139c 36%, #0c1320 52.5%, #101827) }
+  .era { display: block } .era .when { margin: 6px 0 14px }
+  .floor header { display: block } .meta { text-align: left; margin-top: 14px }
+  .wide, .shot, .film { margin-inline: calc(-1 * var(--edge)) } figcaption { padding-inline: var(--edge); max-width: none } .wide figcaption { max-width: none }
+  .cols { display: block; margin-top: 26px } .paper, .bare .paper { margin: 40px -6px 0; padding: 32px 20px 18px }
+  .shots, .shots.n2, .shots.n1 { grid-template-columns: 1fr; gap: 28px }
+  .door::before { width: 22% }
+  .thirteen { --x: 82%; --y: 62% } .thirteen .words { position: absolute; inset: auto 0 0; padding: 0 var(--edge) calc(var(--bar) + 40px) }
+}
+@media (min-width: 761px) and (max-width: 1240px) {
+  .cols { grid-template-columns: minmax(0, 1fr) minmax(280px, 340px) } .wide figcaption { max-width: calc(100% - 380px) }
+}
