@@ -63,6 +63,8 @@ h1 span { display: block; font-size: .62em; letter-spacing: .115em; margin-top: 
 .now { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; margin-top: 28px }
 .go { padding: 13px 22px 12px; background: var(--red); color: #fff; font-weight: 600; text-decoration: none; border-radius: 2px; transition: background .2s }
 .go:hover { background: #C9342A }
+.get { background: #0b111c99; color: var(--trim); box-shadow: inset 0 0 0 1px #E9E3D880 }
+.get:hover { background: var(--trim); color: #0B111C }
 .door { position: absolute; top: 0; bottom: 0; width: 50.2%; z-index: 2; pointer-events: none; background: linear-gradient(90deg, #04060a66, #04060a22 40%, #04060a55), linear-gradient(#04060a33, #04060a99), url(img/tex-door.webp) 0 0 / 760px }
 .door::before { content: ""; position: absolute; top: 24%; width: 13%; height: 27%; background: linear-gradient(160deg, #0a0e14, #19212b 60%, #0a0e14); border: 7px solid #20262c; box-shadow: 0 0 0 1px #000, inset 0 0 20px #000 }
 .left { left: 0; border-right: 5px solid #11161b; box-shadow: 2px 0 14px #000c; transform: translateX(-97.5%) }
@@ -174,6 +176,7 @@ footer strong { color: var(--trim); font-weight: 600 }
   .hero { --pic: clamp(300px, 53vh, 480px); --pic: clamp(300px, 53svh, 480px) }
   .hero .words { padding: calc(var(--pic) * .62) var(--edge) calc(var(--bar) + 32px) }
   .scene { height: var(--pic); object-position: 50% 100% }
+  .what { margin: 14px 0 12px; padding-top: 14px } .now { margin-top: 18px; gap: 10px 26px } .go { padding: 11px 20px 10px }
   .hero::before { background: linear-gradient(#070b1300 calc(var(--pic) * .4), #070b139c calc(var(--pic) * .7), #0c1320 calc(var(--pic) * .99), #101827) }
   .era { display: block } .era .when { margin: 6px 0 14px }
   .floor header { display: block } .meta { text-align: left; margin-top: 14px }

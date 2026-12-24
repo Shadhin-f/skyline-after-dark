@@ -4,6 +4,7 @@ from versions import ERAS, VERSIONS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://shadhin-f.github.io/skyline-after-dark/"
+ITCH = "https://shadhin-f.itch.io/skyline-after-dark"
 e = lambda s: html.escape(s, quote=True)
 BY = {v["id"]: v for v in VERSIONS}
 ERA = {x[0]: x for x in ERAS}
@@ -91,7 +92,7 @@ now = VERSIONS[0]
 n_open = sum(s == "open" for _, s in now["bugs"])
 all_bugs = sum(len(v["bugs"]) for v in VERSIONS)
 page = open(os.path.join(HERE, "template.html"), encoding="utf8").read()
-for a, b in {"{{FLOORS}}": "\n".join(body), "{{NAV}}": "".join(nav), "{{SITE}}": SITE, "{{VERSION}}": e(now["v"]), "{{DATE}}": e(now["date"]), "{{FIRST}}": now["id"],
+for a, b in {"{{FLOORS}}": "\n".join(body), "{{NAV}}": "".join(nav), "{{SITE}}": SITE, "{{ITCH}}": ITCH, "{{VERSION}}": e(now["v"]), "{{DATE}}": e(now["date"]), "{{FIRST}}": now["id"],
              "{{BUILDS}}": str(len(VERSIONS)), "{{OPEN}}": f'{n_open} open bug{"" if n_open == 1 else "s"}'}.items():
     page = page.replace(a, b)
 assert "{{" not in page, re.findall(r"{{\w+}}", page)

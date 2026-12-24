@@ -4,6 +4,8 @@ The development log of the co-op horror game Skyline After Dark: every version, 
 
 **Read it here: https://shadhin-f.github.io/skyline-after-dark/**
 
+**Get the game: https://shadhin-f.itch.io/skyline-after-dark**
+
 A plain static page (HTML, CSS, a little JavaScript). No tracking, no cookies, nothing loaded from other sites.
 
 ## Adding a version
