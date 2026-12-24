@@ -54,7 +54,7 @@ main, footer { margin-left: var(--panel) }
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; background: #1a2029 }
 .scene { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50% }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(80deg, #070b13e6 6%, #070b139c 34%, #070b1300 58%), linear-gradient(#0000 72%, #101827) }
-.hero .words { width: min(620px, 100%); padding: 0 var(--edge) clamp(48px, 10vh, 110px) calc(var(--edge) + 14px) }
+.hero .words { width: min(740px, 100%); padding: 0 var(--edge) clamp(48px, 10vh, 110px) calc(var(--edge) + 14px) }
 h1 { font: 500 clamp(2.9rem, 6.4vw, 6rem)/.98 Cinzel, serif; letter-spacing: .035em; text-transform: uppercase; color: var(--trim); text-shadow: 0 2px 30px #000a }
 h1 span { display: block; font-size: .62em; letter-spacing: .115em; margin-top: .22em; white-space: nowrap }
 .what { font: 1.35rem/1 Typed, monospace; color: var(--trim); margin: 22px 0 20px; padding-top: 20px; position: relative }
